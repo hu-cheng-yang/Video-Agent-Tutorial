@@ -56,11 +56,11 @@ def get_response_from_image(agent: Agent, image_path: str, question: str) -> str
 # model = OpenAILike(
 #     id="moonshot-v1-8k-vision-preview",
 #     base_url="https://api.moonshot.cn/v1",
-#     api_key="sk-N6GvBasH5XdDsepc0ePzknFv2rxR5z7QFKKjAPN0c9UPwmFC",
+#     api_key="PUT YOUR API KEY HERE",
 # )
 model = OpenAIChat(
     id="gpt-5-mini",
-    api_key="sk-O93mzaEXzFYuP9drfLxguvoCxgJi6KWp2sk8EuE8aDpK7TWk",
+    api_key="PUT YOUR API KEY HERE",
     base_url="https://api.chatanywhere.tech/v1",
 )
 
@@ -69,11 +69,4 @@ agent = Agent(
     tools=[get_number, get_video_frame_at_second, FileTools(), get_response_from_image],
     markdown=True,
 )
-agent.print_response(r"Describe the image contents in the video file '/Users/chengyanghu/Research_Projects/Video-Agent-Tutorial/simple_video_agent/videos/demo.mp4' at the 1.3 seconds directly.", stream=True)
-# agent.print_response(
-#     "Conclusion the image.",
-#     images=[
-#         Image(filepath="/Users/chengyanghu/Research_Projects/Video-Agent-Tutorial/frame_at_1.0_seconds.jpg")
-#     ],
-#     stream=True,
-# )
+agent.print_response(r"Describe the image contents in the video file 'FILEPATH' at the 1.3 seconds directly.", stream=True)
